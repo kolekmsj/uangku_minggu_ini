@@ -205,7 +205,7 @@ object CardRenderer {
         val boxPaint = Paint().apply { color = Color.parseColor("#FFFBEB") }
         canvas.drawRect(85f, 165f, 975f, 1735f, boxPaint)
 
-        val borderPaint = Paint().apply {
+        val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.parseColor("#1E1B4B")
             style = Paint.Style.STROKE
             strokeWidth = 8f
@@ -363,16 +363,11 @@ object CardRenderer {
         drawMascotBadge(canvas, 540f, 380f, 125f, s.sisaBudget >= 0, Color.WHITE)
 
         val quote = if (s.sisaBudget >= 0) {
-            ""Bukan soal pelit,
-tapi sadar ke mana
-uangmu pergi.""
+            "\"Bukan soal pelit,\ntapi sadar ke mana\nuangmu pergi.\""
         } else {
-            ""Over budget minggu ini
-bukan akhir segalanya.
-Besok mulai lagi!""
+            "\"Over budget minggu ini\nbukan akhir segalanya.\nBesok mulai lagi!\""
         }
-        val lines = quote.split("
-")
+        val lines = quote.split("\n")
         var qy = 650f
         val qPaint = paint(64f, Color.parseColor("#78350F"), Paint.Align.CENTER, bold = true)
         for (line in lines) {
